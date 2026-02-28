@@ -1,0 +1,386 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="ru"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;title&gt;Музыкальный тест&lt;/title&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">body{</p>
+<p class="p1">font-family:Arial;</p>
+<p class="p1">background:linear-gradient(135deg,#ff416c,#ff4b2b,#ffb347);</p>
+<p class="p1">margin:0;</p>
+<p class="p1">color:white;</p>
+<p class="p1">text-align:center;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.container{</p>
+<p class="p1">max-width:700px;</p>
+<p class="p1">margin:40px auto;</p>
+<p class="p1">background:rgba(0,0,0,0.75);</p>
+<p class="p1">padding:30px;</p>
+<p class="p1">border-radius:20px;</p>
+<p class="p1">box-shadow:0 0 20px rgba(0,0,0,0.5);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">h1{</p>
+<p class="p1">margin-bottom:10px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">#progressBar{</p>
+<p class="p1">width:100%;</p>
+<p class="p1">height:10px;</p>
+<p class="p1">background:#444;</p>
+<p class="p1">border-radius:10px;</p>
+<p class="p1">margin-bottom:20px;</p>
+<p class="p1">overflow:hidden;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">#progress{</p>
+<p class="p1">height:100%;</p>
+<p class="p1">width:0%;</p>
+<p class="p1">background:#ffd700;</p>
+<p class="p1">transition:0.5s;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.question{</p>
+<p class="p1">font-size:22px;</p>
+<p class="p1">margin-bottom:20px;</p>
+<p class="p1">animation:fade 0.5s;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">button{</p>
+<p class="p1">display:block;</p>
+<p class="p1">width:100%;</p>
+<p class="p1">margin:10px 0;</p>
+<p class="p1">padding:15px;</p>
+<p class="p1">border:none;</p>
+<p class="p1">border-radius:10px;</p>
+<p class="p1">background:white;</p>
+<p class="p1">color:black;</p>
+<p class="p1">font-size:16px;</p>
+<p class="p1">cursor:pointer;</p>
+<p class="p1">transition:0.3s;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">button:hover{</p>
+<p class="p1">background:#ffd700;</p>
+<p class="p1">transform:scale(1.05);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">#genreImage{</p>
+<p class="p1">width:200px;</p>
+<p class="p1">margin-top:20px;</p>
+<p class="p1">border-radius:15px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.quote{</p>
+<p class="p1">margin-top:20px;</p>
+<p class="p1">font-style:italic;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.fadeOut{</p>
+<p class="p1">animation:fadeOut 0.4s forwards;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">@keyframes fade{</p>
+<p class="p1">from{opacity:0; transform:translateY(20px)}</p>
+<p class="p1">to{opacity:1; transform:translateY(0)}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">@keyframes fadeOut{</p>
+<p class="p1">to{opacity:0; transform:translateY(-20px)}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;h1&gt;Музыкальный тест&lt;/h1&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="progressBar"&gt;</p>
+<p class="p1">&lt;div id="progress"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="quiz"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="question" class="question"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="answers"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="result"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">const questions=[</p>
+<p class="p2"><br></p>
+<p class="p1">{</p>
+<p class="p1">question:"Какое настроение тебе ближе?",</p>
+<p class="p1">answers:[</p>
+<p class="p1">{text:"Энергия и драйв",genre:"rock"},</p>
+<p class="p1">{text:"Веселье и танцы",genre:"pop"},</p>
+<p class="p1">{text:"Глубокие мысли",genre:"rap"},</p>
+<p class="p1">{text:"Спокойствие",genre:"classical"}</p>
+<p class="p1">]</p>
+<p class="p1">},</p>
+<p class="p2"><br></p>
+<p class="p1">{</p>
+<p class="p1">question:"Как ты обычно слушаешь музыку?",</p>
+<p class="p1">answers:[</p>
+<p class="p1">{text:"Очень громко",genre:"rock"},</p>
+<p class="p1">{text:"На вечеринках",genre:"pop"},</p>
+<p class="p1">{text:"В наушниках на улице",genre:"rap"},</p>
+<p class="p1">{text:"Спокойно дома",genre:"classical"}</p>
+<p class="p1">]</p>
+<p class="p1">},</p>
+<p class="p2"><br></p>
+<p class="p1">{</p>
+<p class="p1">question:"Какая атмосфера тебе нравится?",</p>
+<p class="p1">answers:[</p>
+<p class="p1">{text:"Концерт",genre:"rock"},</p>
+<p class="p1">{text:"Клуб",genre:"pop"},</p>
+<p class="p1">{text:"Ночной город",genre:"rap"},</p>
+<p class="p1">{text:"Театр",genre:"classical"}</p>
+<p class="p1">]</p>
+<p class="p1">},</p>
+<p class="p2"><br></p>
+<p class="p1">{</p>
+<p class="p1">question:"Что тебе ближе?",</p>
+<p class="p1">answers:[</p>
+<p class="p1">{text:"Гитара",genre:"rock"},</p>
+<p class="p1">{text:"Танцевальный бит",genre:"pop"},</p>
+<p class="p1">{text:"Сильный текст",genre:"rap"},</p>
+<p class="p1">{text:"Оркестр",genre:"classical"}</p>
+<p class="p1">]</p>
+<p class="p1">},</p>
+<p class="p2"><br></p>
+<p class="p1">{</p>
+<p class="p1">question:"Как ты проводишь свободное время?",</p>
+<p class="p1">answers:[</p>
+<p class="p1">{text:"Спорт",genre:"rock"},</p>
+<p class="p1">{text:"Общение с друзьями",genre:"pop"},</p>
+<p class="p1">{text:"Размышления",genre:"rap"},</p>
+<p class="p1">{text:"Чтение",genre:"classical"}</p>
+<p class="p1">]</p>
+<p class="p1">},</p>
+<p class="p2"><br></p>
+<p class="p1">{</p>
+<p class="p1">question:"Какие фильмы тебе нравятся?",</p>
+<p class="p1">answers:[</p>
+<p class="p1">{text:"Экшн",genre:"rock"},</p>
+<p class="p1">{text:"Комедии",genre:"pop"},</p>
+<p class="p1">{text:"Драмы",genre:"rap"},</p>
+<p class="p1">{text:"Исторические",genre:"classical"}</p>
+<p class="p1">]</p>
+<p class="p1">},</p>
+<p class="p2"><br></p>
+<p class="p1">{</p>
+<p class="p1">question:"Какая погода тебе нравится?",</p>
+<p class="p1">answers:[</p>
+<p class="p1">{text:"Гроза",genre:"rock"},</p>
+<p class="p1">{text:"Солнечный день",genre:"pop"},</p>
+<p class="p1">{text:"Ночь и дождь",genre:"rap"},</p>
+<p class="p1">{text:"Спокойный вечер",genre:"classical"}</p>
+<p class="p1">]</p>
+<p class="p1">},</p>
+<p class="p2"><br></p>
+<p class="p1">{</p>
+<p class="p1">question:"Какую эмоцию ты чаще чувствуешь от музыки?",</p>
+<p class="p1">answers:[</p>
+<p class="p1">{text:"Адреналин",genre:"rock"},</p>
+<p class="p1">{text:"Радость",genre:"pop"},</p>
+<p class="p1">{text:"Глубину",genre:"rap"},</p>
+<p class="p1">{text:"Гармонию",genre:"classical"}</p>
+<p class="p1">]</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">]</p>
+<p class="p2"><br></p>
+<p class="p1">let currentQuestion=0</p>
+<p class="p2"><br></p>
+<p class="p1">let scores={rock:0,pop:0,rap:0,classical:0}</p>
+<p class="p2"><br></p>
+<p class="p1">function updateProgress(){</p>
+<p class="p2"><br></p>
+<p class="p1">let percent=(currentQuestion/questions.length)*100</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("progress").style.width=percent+"%"</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function showQuestion(){</p>
+<p class="p2"><br></p>
+<p class="p1">updateProgress()</p>
+<p class="p2"><br></p>
+<p class="p1">let q=questions[currentQuestion]</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("question").innerText=q.question</p>
+<p class="p2"><br></p>
+<p class="p1">let answersDiv=document.getElementById("answers")</p>
+<p class="p2"><br></p>
+<p class="p1">answersDiv.innerHTML=""</p>
+<p class="p2"><br></p>
+<p class="p1">q.answers.forEach(answer=&gt;{</p>
+<p class="p2"><br></p>
+<p class="p1">let btn=document.createElement("button")</p>
+<p class="p2"><br></p>
+<p class="p1">btn.innerText=answer.text</p>
+<p class="p2"><br></p>
+<p class="p1">btn.onclick=()=&gt;{</p>
+<p class="p2"><br></p>
+<p class="p1">scores[answer.genre]++</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("quiz").classList.add("fadeOut")</p>
+<p class="p2"><br></p>
+<p class="p1">setTimeout(()=&gt;{</p>
+<p class="p1">document.getElementById("quiz").classList.remove("fadeOut")</p>
+<p class="p1">nextQuestion()</p>
+<p class="p1">},400)</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">answersDiv.appendChild(btn)</p>
+<p class="p2"><br></p>
+<p class="p1">})</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function nextQuestion(){</p>
+<p class="p2"><br></p>
+<p class="p1">currentQuestion++</p>
+<p class="p2"><br></p>
+<p class="p1">if(currentQuestion&lt;questions.length){</p>
+<p class="p2"><br></p>
+<p class="p1">showQuestion()</p>
+<p class="p2"><br></p>
+<p class="p1">}else{</p>
+<p class="p2"><br></p>
+<p class="p1">showResult()</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">const genres={</p>
+<p class="p2"><br></p>
+<p class="p1">rock:{</p>
+<p class="p1">name:"Рок",</p>
+<p class="p1">image:"https://images.unsplash.com/photo-1511379938547-c1f69419868d",</p>
+<p class="p1">artists:["Nirvana","Linkin Park","Queen"],</p>
+<p class="p1">quotes:[</p>
+<p class="p1">"Рок — это свобода.",</p>
+<p class="p1">"Музыка должна быть громкой.",</p>
+<p class="p1">"Гитара говорит громче слов."</p>
+<p class="p1">]</p>
+<p class="p1">},</p>
+<p class="p2"><br></p>
+<p class="p1">pop:{</p>
+<p class="p1">name:"Поп",</p>
+<p class="p1">image:"https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2",</p>
+<p class="p1">artists:["Taylor Swift","Dua Lipa","Ed Sheeran"],</p>
+<p class="p1">quotes:[</p>
+<p class="p1">"Музыка делает жизнь ярче.",</p>
+<p class="p1">"Танцуй пока играет музыка.",</p>
+<p class="p1">"Поп — это настроение."</p>
+<p class="p1">]</p>
+<p class="p1">},</p>
+<p class="p2"><br></p>
+<p class="p1">rap:{</p>
+<p class="p1">name:"Рэп",</p>
+<p class="p1">image:"https://images.unsplash.com/photo-1506157786151-b8491531f063",</p>
+<p class="p1">artists:["Eminem","Drake","Kendrick Lamar"],</p>
+<p class="p1">quotes:[</p>
+<p class="p1">"Каждый бит — это история.",</p>
+<p class="p1">"Слова могут менять людей.",</p>
+<p class="p1">"Рэп — голос эмоций."</p>
+<p class="p1">]</p>
+<p class="p1">},</p>
+<p class="p2"><br></p>
+<p class="p1">classical:{</p>
+<p class="p1">name:"Классическая музыка",</p>
+<p class="p1">image:"https://images.unsplash.com/photo-1507838153414-b4b713384a76",</p>
+<p class="p1">artists:["Mozart","Beethoven","Tchaikovsky"],</p>
+<p class="p1">quotes:[</p>
+<p class="p1">"Классика вечна.",</p>
+<p class="p1">"Музыка — гармония души.",</p>
+<p class="p1">"Настоящая музыка не стареет."</p>
+<p class="p1">]</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">let usedQuotes=[]</p>
+<p class="p2"><br></p>
+<p class="p1">function getQuote(list){</p>
+<p class="p2"><br></p>
+<p class="p1">let available=list.filter(q=&gt;!usedQuotes.includes(q))</p>
+<p class="p2"><br></p>
+<p class="p1">if(available.length===0){</p>
+<p class="p2"><br></p>
+<p class="p1">usedQuotes=[]</p>
+<p class="p2"><br></p>
+<p class="p1">available=list</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">let quote=available[Math.floor(Math.random()*available.length)]</p>
+<p class="p2"><br></p>
+<p class="p1">usedQuotes.push(quote)</p>
+<p class="p2"><br></p>
+<p class="p1">return quote</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function showResult(){</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("quiz").style.display="none"</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("progress").style.width="100%"</p>
+<p class="p2"><br></p>
+<p class="p1">let topGenre=Object.keys(scores).reduce((a,b)=&gt;scores[a]&gt;scores[b]?a:b)</p>
+<p class="p2"><br></p>
+<p class="p1">let data=genres[topGenre]</p>
+<p class="p2"><br></p>
+<p class="p1">let quote=getQuote(data.quotes)</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("result").innerHTML=</p>
+<p class="p2"><br></p>
+<p class="p1">"&lt;h2&gt;Твой жанр: "+data.name+"&lt;/h2&gt;"+</p>
+<p class="p2"><br></p>
+<p class="p1">"&lt;img id='genreImage' src='"+data.image+"'&gt;"+</p>
+<p class="p2"><br></p>
+<p class="p1">"&lt;p&gt;Исполнители: "+data.artists.join(", ")+"&lt;/p&gt;"+</p>
+<p class="p2"><br></p>
+<p class="p1">"&lt;div class='quote'&gt;"+quote+"&lt;/div&gt;"</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">showQuestion()</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
